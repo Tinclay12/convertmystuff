@@ -88,13 +88,18 @@ export const getResolvedToolLinkGroups = (tool: ToolDefinition): ResolvedToolLin
     return [];
   }
 
+  const seen = new Set([tool.id]);
   return tool.toolLinkGroups
     .map((group) => ({
       label: group.label,
       tools: group.toolIds
         .map((id) => getToolById(id))
         .filter((relatedTool): relatedTool is ToolDefinition => Boolean(relatedTool))
-        .filter((relatedTool) => isLiveTool(relatedTool)),
+        .filter((relatedTool) => {
+          if (!isLiveTool(relatedTool) || seen.has(relatedTool.id)) return false;
+          seen.add(relatedTool.id);
+          return true;
+        }),
     }))
     .filter((group) => group.tools.length > 0);
 };

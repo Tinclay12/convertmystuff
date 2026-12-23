@@ -13,12 +13,12 @@ const pair = (a: string, b: string, related: string[], workflow: string[]): Conv
 });
 
 const converterWorkflows: Record<string, ConverterWorkflowEntry> = {
-  "acres-to-square-feet": pair("acres-to-square-feet", "square-feet-to-acres", ["hectares-to-acres", "acres-to-hectares"], ["price-per-square-foot"]),
-  "square-feet-to-acres": pair("square-feet-to-acres", "acres-to-square-feet", ["hectares-to-acres", "acres-to-hectares"], ["price-per-square-foot"]),
+  "acres-to-square-feet": pair("acres-to-square-feet", "square-feet-to-acres", ["square-feet-to-square-meters", "hectares-to-acres", "acres-to-hectares"], ["price-per-square-foot"]),
+  "square-feet-to-acres": pair("square-feet-to-acres", "acres-to-square-feet", ["square-meters-to-square-feet", "hectares-to-acres", "acres-to-hectares"], ["price-per-square-foot"]),
   "hectares-to-acres": pair("hectares-to-acres", "acres-to-hectares", ["acres-to-square-feet", "square-feet-to-acres"], ["price-per-square-foot"]),
   "acres-to-hectares": pair("acres-to-hectares", "hectares-to-acres", ["acres-to-square-feet", "square-feet-to-acres"], ["price-per-square-foot"]),
-  "meters-to-feet": pair("meters-to-feet", "feet-to-meters", ["miles-to-km", "km-to-miles", "inches-to-cm"], ["lumber-calculator"]),
-  "feet-to-meters": pair("feet-to-meters", "meters-to-feet", ["miles-to-km", "km-to-miles", "cm-to-inches"], ["lumber-calculator"]),
+  "meters-to-feet": pair("meters-to-feet", "feet-to-meters", ["square-meters-to-square-feet", "inches-to-cm", "yards-to-meters"], ["lumber-calculator"]),
+  "feet-to-meters": pair("feet-to-meters", "meters-to-feet", ["square-feet-to-square-meters", "cm-to-inches", "meters-to-yards"], ["lumber-calculator"]),
   "miles-to-km": pair("miles-to-km", "km-to-miles", ["meters-to-feet", "feet-to-meters"], ["lumber-calculator"]),
   "km-to-miles": pair("km-to-miles", "miles-to-km", ["meters-to-feet", "feet-to-meters"], ["lumber-calculator"]),
   "kg-to-lbs": pair("kg-to-lbs", "lbs-to-kg", ["inches-to-cm", "cm-to-inches"], ["bmi-calculator", "calorie-calculator"]),

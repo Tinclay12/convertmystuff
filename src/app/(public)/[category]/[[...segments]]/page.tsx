@@ -6,6 +6,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ComingSoonToolPanel } from "@/components/tools/ComingSoonToolPanel";
 import { ToolPageLayout } from "@/components/tools/ToolPageLayout";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
+import { AreaConverterTool } from "@/tools/AreaConverterTool";
+import { PercentageCalculatorTool } from "@/tools/PercentageCalculatorTool";
 import {
   buildCategoryMetadata,
   buildSubcategoryMetadata,
@@ -177,7 +179,12 @@ export default async function CategoryOrToolPage({ params }: CategoryPageProps) 
 
   return (
     <ToolPageLayout tool={tool} category={category} relatedTools={relatedTools}>
-      <Suspense fallback={null}>
+      {/* Keep default calculations and reference tables visible while URL fields load. */}
+      <Suspense fallback={
+        tool.id === "square-meters-to-square-feet" || tool.id === "square-feet-to-square-meters"
+          ? <AreaConverterTool toolId={tool.id} />
+          : tool.id === "percentage-calculator" ? <PercentageCalculatorTool toolId={tool.id} /> : null
+      }>
         <ToolRenderer componentKey={tool.componentKey} toolId={tool.id} />
       </Suspense>
     </ToolPageLayout>

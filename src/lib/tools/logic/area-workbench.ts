@@ -66,6 +66,18 @@ export function convertAreaList(text: string, unit: AreaUnit) {
   };
 }
 
+export function areaTotal(batch: ReturnType<typeof convertAreaList>) {
+  if (batch.error || !batch.rows.length) return null;
+  let sqm = 0;
+  let sqft = 0;
+  for (const { result } of batch.rows) {
+    if (!result.ok) return null;
+    sqm += result.sqm;
+    sqft += result.sqft;
+  }
+  return Number.isFinite(sqm) && Number.isFinite(sqft) ? { sqm, sqft } : null;
+}
+
 export function areaCsv(text: string, unit: AreaUnit): string | null {
   const batch = convertAreaList(text, unit);
   if (

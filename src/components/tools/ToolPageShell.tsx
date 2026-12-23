@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/tools/Breadcrumbs";
 import { ToolContentBlocks, ToolGuideBanner } from "@/components/tools/ToolContentBlocks";
 import { ToolResourcesSection } from "@/components/resources/ToolResourcesSection";
-import { getPrimaryResourcesForTool } from "@/lib/content/resources";
+import { getToolReadingList } from "@/lib/content/resources";
 import { ToolExampleChips } from "@/components/tools/ToolExampleChips";
 import { RelatedToolsGrid } from "@/components/tools/RelatedToolsGrid";
 import { ToolWorkflowLinks } from "@/components/tools/ToolWorkflowLinks";
@@ -48,11 +48,7 @@ export const ToolPageShell = ({
     workflowLinkGroups.flatMap((group) => group.tools.map((t) => t.id)),
   );
   const supplementalRelatedTools = relatedTools.filter((t) => !workflowToolIds.has(t.id));
-  const resourceReferences =
-    tool.resourceSlugs ??
-    getPrimaryResourcesForTool(tool.id).map(
-      (resource) => `${resource.categorySlug}/${resource.slug}`,
-    );
+  const resourceReferences = getToolReadingList(tool.id, tool.resourceSlugs);
   const schema = [
     buildWebPageSchema(tool.title, tool.shortDescription, tool.path, {
       dateModified: tool.lastReviewed,

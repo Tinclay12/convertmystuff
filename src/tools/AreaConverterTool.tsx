@@ -16,6 +16,7 @@ import { getToolById } from "@/lib/tools/access";
 import { buildToolShareUrl } from "@/lib/tools/tool-prefill";
 import {
   areaCsv,
+  areaTotal,
   areaUnits,
   calculateRoomArea,
   convertArea,
@@ -67,6 +68,7 @@ export function AreaConverterTool({
   const display = (unit: AreaUnit) =>
     source === unit ? raw : result.ok ? String(result[unit]) : "";
   const batch = convertAreaList(batchText, from);
+  const total = areaTotal(batch);
   const csv = areaCsv(batchText, from);
   const summary = result.ok
     ? `${f(result.sqm)} m² = ${f(result.sqft)} ft²`
@@ -84,7 +86,9 @@ export function AreaConverterTool({
       ? "square-feet-to-square-meters"
       : "square-meters-to-square-feet",
   )!;
-  const reverseHref = `${reverseTool.path}${result.ok ? `?value=${encodeURIComponent(result[to])}` : ""}`;
+  const reverseValue = mode === "batch" ? total?.[to] : result.ok ? result[to] : undefined;
+  const reverseHref = reverseValue === undefined ? reverseTool.path :
+    `${reverseTool.path}?value=${encodeURIComponent(reverseValue)}`;
   const presets =
     from === "sqm" ? [20, 50, 60, 100, 150] : [100, 500, 1000, 1500, 2000];
   const clear = () => {
@@ -147,7 +151,7 @@ export function AreaConverterTool({
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p id="area-list-help" className="text-xs text-muted-strong">
-              Up to 200 areas. Commas may separate thousands.
+              Add up to 200 rooms. The total uses unrounded areas. Commas may separate thousands.
             </p>
             <Button
               type="button"
@@ -205,6 +209,16 @@ export function AreaConverterTool({
               </table>
             </div>
           )}
+          {total && (
+            <div role="status" className="rounded-xl bg-accent-soft p-4">
+              <h3 className="text-sm font-semibold">Combined area</h3>
+              <p className="mt-1 break-words text-xl font-semibold tabular-nums">
+                {f(total[from])} {areaUnits[from].symbol} = {f(total[to])} {areaUnits[to].symbol}
+              </p>
+              <p className="mt-1 text-xs text-muted-strong">CSV includes individual areas only.</p>
+            </div>
+          )}
+          {csv && !total && <p role="alert">The combined area is too large to display.</p>}
           {csv && (
             <ToolOutputActions
               toolId={toolId}

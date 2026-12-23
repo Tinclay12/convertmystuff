@@ -38,10 +38,7 @@ export const ToolResourcesSection = ({
         className,
       )}
     >
-      <p className="text-sm font-medium text-foreground">Learn the concepts</p>
-      <p className="mt-1 text-sm text-muted">
-        Practical explainers that help you use this tool with the right assumptions.
-      </p>
+      <h2 className="text-sm font-medium text-foreground">Related reading</h2>
       <ul className="mt-3 space-y-2">
         {resources.map((resource) => (
           <li key={resource.slug}>

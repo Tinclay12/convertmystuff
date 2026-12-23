@@ -66,6 +66,9 @@ export const PercentageCalculatorTool = ({
   );
   const config = percentageModes.find((item) => item.id === mode)!;
   const result = solvePercentage(mode, values);
+  const returnChange = mode === "change" && result.ok
+    ? solvePercentage("change", { oldValue: values.newValue, newValue: values.oldValue })
+    : null;
   const answer = result.ok ? result.answer : undefined;
   const params: Record<string, string> = { mode };
   config.fields.forEach((key) => {
@@ -191,6 +194,15 @@ export const PercentageCalculatorTool = ({
                     <strong className="ml-2 text-foreground">
                       {formatNumber(answer.comparison.value, 6)}
                     </strong>
+                  </p>
+                )}
+                {returnChange && (
+                  <p className="mt-3 text-sm text-muted-strong">
+                    {returnChange.ok
+                      ? `To return to the starting value, the change is ${formatNumber(returnChange.answer.value, 6)}%.`
+                      : Number(values.newValue) === 0
+                        ? "A percentage change back from zero is undefined."
+                        : "The return percentage is outside the supported range."}
                   </p>
                 )}
               </>

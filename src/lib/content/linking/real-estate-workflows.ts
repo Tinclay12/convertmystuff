@@ -82,7 +82,7 @@ const realEstateWorkflowGroups: Record<string, ToolLinkGroup[]> = {
   "price-per-square-foot": [
     {
       label: "Area converters",
-      toolIds: ["acres-to-square-feet", "square-feet-to-acres"],
+      toolIds: ["square-meters-to-square-feet", "square-feet-to-square-meters", "acres-to-square-feet", "square-feet-to-acres"],
     },
     {
       label: "Related investment metrics",

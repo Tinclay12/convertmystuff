@@ -1,5 +1,9 @@
 [
   {
+    "source": "/guides/rental-deal-analysis-basics/",
+    "destination": "/guides/rental-property-analysis-step-by-step/"
+  },
+  {
     "source": "/guides/acres-to-square-feet-guide/",
     "destination": "/resources/unit-converters/how-many-square-feet-are-in-an-acre/"
   },

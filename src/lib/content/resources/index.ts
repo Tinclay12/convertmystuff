@@ -194,3 +194,15 @@ export const resolveResourceReference = (reference: string) => {
 
   return resources.find((resource) => resource.slug === reference);
 };
+
+// Keep hand-picked articles first, then link back to articles that teach this tool.
+export function getToolReadingList(toolId: string, references: string[] = []) {
+  const articles = [
+    ...references.map(resolveResourceReference),
+    ...getPrimaryResourcesForTool(toolId),
+    ...getResourcesForTool(toolId),
+  ];
+  return [...new Set(articles.flatMap((article) =>
+    article ? [`${article.categorySlug}/${article.slug}`] : [],
+  ))].slice(0, 4);
+}

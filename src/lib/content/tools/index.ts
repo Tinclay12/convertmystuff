@@ -113,7 +113,7 @@ export const getToolContentEnrichment = (toolId: string): ToolContentEnrichment 
   return mergeEnrichment(
     dedicatedContent[toolId],
     wave2ToolEnrichment[toolId],
-    resolveConverterSnippet(toolId),
+    dedicatedContent[toolId]?.contentBlocks?.length ? undefined : resolveConverterSnippet(toolId),
     categoryOverlays[toolId],
     faqSupplements[toolId],
   );

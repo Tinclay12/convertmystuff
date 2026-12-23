@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getToolContentEnrichment } from "@/lib/content/tools";
 import { enrichToolDefinition } from "@/lib/content/merge-tool-content";
-import { getResourceBySlug } from "@/lib/content/resources";
+import { getResourceBySlug, getToolReadingList } from "@/lib/content/resources";
 import {
   getEnrichedTool,
   getGuideBySlug,
@@ -12,6 +12,28 @@ import {
 import { getCategoryFlagships } from "@/lib/tools/featured-tools";
 
 describe("content enrichment", () => {
+  it("connects pricing and dimensional tools to the matching area conversions", () => {
+    for (const [id, destination] of [
+      ["meters-to-feet", "square-meters-to-square-feet"],
+      ["feet-to-meters", "square-feet-to-square-meters"],
+      ["price-per-square-foot", "square-meters-to-square-feet"],
+      ["concrete-calculator", "cement-calculator"],
+    ]) {
+      const links = getResolvedToolLinkGroups(getEnrichedTool(id)!).flatMap(group => group.tools.map(tool => tool.id));
+      expect(links).toContain(destination);
+      expect(new Set(links).size).toBe(links.length);
+      expect(links).not.toContain(id);
+    }
+  });
+  it("links both area tools to one floor plan guide without repeated cards", () => {
+    const article = "unit-converters/square-meters-vs-square-feet";
+    for (const id of ["square-meters-to-square-feet", "square-feet-to-square-meters"]) {
+      const tool = getEnrichedTool(id)!;
+      const list = getToolReadingList(id, tool.resourceSlugs);
+      expect(list.filter((item) => item === article)).toHaveLength(1);
+      expect(tool.contentBlocks?.some((block) => block.id === "conversion-context")).toBe(false);
+    }
+  });
   it("enriches BMI calculator with tier C content and guide", () => {
     const tool = getEnrichedTool("bmi-calculator");
     expect(tool?.contentTier).toBe("C");

@@ -85,66 +85,46 @@ export const hectaresVsAcresResource: ResourceDefinition = {
 export const squareMetersVsSquareFeetResource: ResourceDefinition = {
   slug: "square-meters-vs-square-feet",
   categorySlug: "unit-converters",
-  title: "Square Meters vs Square Feet",
-  summary:
-    "Square meters and square feet measure area; one square meter equals about 10.764 square feet.",
-  metaTitle: "Square Meters vs Square Feet - Area Conversion",
-  metaDescription:
-    "Learn the square meters to square feet conversion factor, typical uses in real estate and construction, and free converter links.",
+  title: "Square Meters vs Square Feet on a Floor Plan",
+  summary: "Compare two listings, check which rooms count and convert a flooring quote between m² and ft².",
+  metaTitle: "Square Meters vs Square Feet | Floor Plan and Cost Examples",
+  metaDescription: "Reconcile a 75 m² listing with a 753 ft² floor plan, convert prices per unit of area and work out how many flooring boxes to order.",
   keywords: ["square meters vs square feet", "m2 to sq ft", "area conversion", "metric imperial area"],
   quickAnswer:
-    "One square meter (m²) equals 10.7639 square feet (ft²). Square meters are standard globally for floor area and building codes; square feet dominate US real estate listings and commercial lease rates. Multiply m² by 10.764 for ft²; divide ft² by 10.764 for m².",
+    "One square meter covers about 10.764 square feet. Multiply by 10.764 for area in ft². For a price per square foot, divide the price per square meter by the same factor.",
   intro:
-    "Floor area drives rent, HVAC sizing, flooring orders, and property comparison. A 120 m² apartment in Madrid becomes meaningful to US renters near 1,290 ft² after conversion. Construction drawings may mix units when multinational teams collaborate—structural grid in meters, vendor carpet quotes in square yards or feet. Square units scale as the square of linear conversion: because 1 meter ≈ 3.281 feet, one square meter is roughly 3.281² ≈ 10.764 square feet, not 3.281. That squared relationship trips people who apply length factors directly to area.",
+    "A listing says 75 m², but the floor plan shows 753 ft². Converting 75 m² gives about 807 ft². Where did the other 54 ft² go? Start by finding out which spaces each figure includes.",
   primaryToolId: "square-meters-to-square-feet",
   relatedToolIds: ["square-feet-to-square-meters", "acres-to-square-feet", "hectares-to-acres"],
   relatedResourceSlugs: ["hectares-vs-acres", "feet-vs-meters-reference"],
-  lastReviewed: "2026-05-23",
+  lastReviewed: "2026-12-23",
   sections: [
     {
-      id: "factor",
-      heading: "The conversion factor and why it is squared",
+      id: "real-estate",
+      heading: "Check the boundary of the measurement",
       paragraphs: [
-        "Area in square units equals length × width. Converting both dimensions from meters to feet multiplies area by 3.28084² ≈ 10.7639. Therefore 20 m² × 10.764 ≈ 215.3 ft².",
-        "Precision constants matter in engineering specs; real estate marketing often rounds to whole square feet. Document rounding rules when sharing cross-border investment summaries.",
+        "Suppose the 75 m² figure includes a 5 m² balcony. Subtracting the balcony leaves 70 m² indoors. Multiply by 10.76391 to get 753.47 ft². Rounded to a whole square foot, that matches the plan.",
+        "Check the floor plan legend for garages, exterior walls, shared hallways and storage. If the figures still differ, ask for the area schedule before comparing prices.",
       ],
       linkedToolIds: ["square-meters-to-square-feet", "square-feet-to-square-meters"],
     },
     {
-      id: "real-estate",
-      heading: "Real estate and leasing contexts",
+      id: "factor",
+      heading: "Check a quote in the opposite direction",
       paragraphs: [
-        "US residential MLS listings quote living area in square feet; many international listings use square meters exclusively. Office leases may price $/ft² annually in the US and €/m² monthly in Europe—convert area before comparing occupancy cost.",
-        "Gross vs net rentable area definitions (BOMA standards, balcony inclusion) affect comparisons more than small conversion rounding. Clarify measurement standard first, then convert units.",
+        "A price of $32 per m² works out to about $2.97 per ft². Divide by 10.76391 because one square meter contains that many square feet. To check, multiply the original 70 m² by $32. The total should be $2,240 whichever unit you use.",
+        "Keep the full rate until the final step. Using the rounded $2.97 rate for 753.47 ft² gives $2,237.81, a small difference caused by rounding the unit price.",
       ],
-      linkedToolIds: ["square-meters-to-square-feet"],
+      linkedToolIds: ["price-per-square-foot"],
     },
     {
       id: "construction",
-      heading: "Construction, flooring, and paint estimates",
+      heading: "Order whole boxes for an L-shaped room",
       paragraphs: [
-        "Tile and flooring packages often sell by square foot in US retail and by square meter elsewhere. Convert room area to match SKU labeling before ordering waste factor on top.",
-        "Paint coverage rates quote per square foot or square meter on cans—match can label units to measured wall area after converting surface calculations consistently.",
+        "Split the floor into two rectangles with no overlap. A 4 m by 3 m main room and a 2 m by 1.5 m alcove cover 12 + 3 = 15 m². Enter 12 and 3 on separate lines in Convert a list.",
+        "With a 10% allowance for cuts, the order covers 16.5 m², or about 177.60 ft². At 20 ft² per box, that is 8.88 boxes. Round up to nine whole boxes.",
       ],
       linkedToolIds: ["square-meters-to-square-feet"],
-    },
-    {
-      id: "large-parcels",
-      heading: "From rooms to land: relating to acres and hectares",
-      paragraphs: [
-        "Large land tracts rarely use square meters or square feet in marketing—they jump to acres or hectares. Still, survey GIS exports may list m²; converting to acres (÷4046.86) connects to rural comp databases.",
-        "Building footprint m² on a hectare parcel helps zoning coverage ratio analysis; convert footprint to ft² only when local code text references imperial units exclusively.",
-      ],
-      linkedToolIds: ["hectares-to-acres", "acres-to-square-feet"],
-    },
-    {
-      id: "workflow",
-      heading: "Reliable conversion workflow",
-      paragraphs: [
-        "Measure or source area in the document's native unit when possible. Convert once at comparison or ordering stage. Avoid converting length dimensions separately with rounding before multiplying—multiply in original unit then convert area once.",
-        "Use paired converters to sanity-check reverse conversion returns original value within acceptable tolerance for your use case.",
-      ],
-      linkedToolIds: ["square-meters-to-square-feet", "square-feet-to-square-meters"],
     },
   ],
   examples: [

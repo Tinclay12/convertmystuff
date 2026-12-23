@@ -8,7 +8,7 @@ import { Section } from "@/components/sections/Section";
 import { Breadcrumbs } from "@/components/tools/Breadcrumbs";
 import { ToolGrid } from "@/components/tools/ToolGrid";
 import { ToolSearch, type SerializableTool } from "@/components/tools/ToolSearch";
-import { getCategoryStats, getGuidesForSubcategory, getResourcesForSubcategory } from "@/lib/tools/access";
+import { getCategoryStats, getGuidesForSubcategory, getResourcesForSubcategory, getToolsForSubcategory } from "@/lib/tools/access";
 import { getSubcategoriesForCategory } from "@/lib/tools/subcategories";
 import type { CategoryDefinition } from "@/lib/tools/types";
 import type { SubcategoryDefinition } from "@/lib/tools/subcategories";
@@ -32,7 +32,11 @@ export const SubcategoryHubPage = ({
   const subcategoryGuides = getGuidesForSubcategory(category.slug, subcategory.id);
   const subcategoryResources = getResourcesForSubcategory(category.slug, subcategory.id);
   const siblingSubcategories = getSubcategoriesForCategory(category.slug).filter(
-    (item) => item.id !== subcategory.id,
+    (item) => {
+      if (item.id === subcategory.id) return false;
+      const tools = getToolsForSubcategory(category.slug, item.id);
+      return tools.liveTools.length + tools.plannedTools.length > 0;
+    },
   );
   const serializableTools: SerializableTool[] = [...liveTools, ...plannedTools].map((tool) => ({
     id: tool.id,

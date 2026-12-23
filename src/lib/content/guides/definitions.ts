@@ -423,7 +423,7 @@ export const understandingCapRateGuide: GuideDefinition = {
     "Capitalization rate (cap rate) expresses a property's net operating income as a percentage of its value. Investors use it to compare yields across deals before diving into financing details. Cap rate answers a simple question: if I bought this property all-cash, what annual return would operating income represent relative to price? It is one of the first metrics every rental investor should understand.",
   primaryToolId: "cap-rate-calculator",
   relatedToolIds: ["noi-calculator", "rental-deal-analyzer", "dscr-calculator"],
-  relatedGuideSlugs: ["rental-deal-analysis-basics", "rental-property-analysis-step-by-step"],
+  relatedGuideSlugs: ["rental-property-analysis-step-by-step"],
   categorySlug: "real-estate-calculators",
   subcategoryId: "investment-metrics",
   lastReviewed: "2026-05-23",
@@ -651,130 +651,6 @@ export const jsonToCsvGuide: GuideDefinition = {
         "Need a quick visual check without Excel? Convert CSV to HTML table for browser preview. This catches layout issues before sharing files with stakeholders.",
       ],
       linkedToolIds: ["json-to-csv", "csv-to-json", "csv-to-html-table"],
-    },
-  ],
-};
-
-export const rentalDealAnalysisGuide: GuideDefinition = {
-  slug: "rental-deal-analysis-basics",
-  title: "Rental Deal Analysis Basics",
-  summary:
-    "Screen rental properties in the right order—NOI, cap rate, then leverage metrics—with a full numeric walkthrough from gross rent to cash flow.",
-  metaTitle: "Rental Deal Analysis Basics - Cap Rate, Cash Flow & DSCR",
-  metaDescription:
-    "Learn how to screen rental properties with cap rate, NOI, cash-on-cash return, and DSCR before underwriting a full deal.",
-  keywords: ["rental deal analysis", "rental property analysis", "investment property screening"],
-  intro:
-    "Rental deal analysis combines income, expenses, and financing to estimate whether a property meets your return targets. Start with simple metrics, then layer in leverage. This guide walks through the recommended screening order, explains each metric's role, and provides a complete numeric example you can replicate for any listing.",
-  primaryToolId: "rental-deal-analyzer",
-  relatedToolIds: ["cap-rate-calculator", "noi-calculator", "dscr-calculator", "cash-on-cash-calculator"],
-  relatedGuideSlugs: ["understanding-cap-rate", "rental-property-analysis-step-by-step"],
-  categorySlug: "real-estate-calculators",
-  subcategoryId: "investment-metrics",
-  lastReviewed: "2026-05-23",
-  disclaimer: REAL_ESTATE_DISCLAIMER,
-  faqs: [
-    {
-      question: "What is the first metric to check on a rental property?",
-      answer:
-        "Start with gross rent and verify it against market comps. Then subtract vacancy and operating expenses to calculate NOI. Divide NOI by asking price for cap rate as an unlevered yield check before adding financing assumptions.",
-    },
-    {
-      question: "What is a good DSCR for rental property?",
-      answer:
-        "Most lenders require DSCR of 1.20 to 1.25 or higher, meaning NOI covers debt service by at least 120–125%. A DSCR below 1.0 means the property does not generate enough income to cover the mortgage from operations alone.",
-    },
-    {
-      question: "What expenses should I include in NOI?",
-      answer:
-        "Include property taxes, insurance, maintenance, property management, utilities paid by owner, HOA fees, and vacancy allowance. Exclude mortgage payments, income taxes, depreciation, and capital expenditures from NOI.",
-    },
-    {
-      question: "When should I use the full rental deal analyzer?",
-      answer:
-        "Use the full analyzer when a property passes initial cap rate screening and you want to model financing, compare scenarios, or share a breakdown with partners. It combines NOI, cap rate, cash flow, cash-on-cash, and DSCR in one view.",
-    },
-  ],
-  sections: [
-    {
-      id: "why-analyze",
-      heading: "Why structured deal analysis matters",
-      paragraphs: [
-        "Buying rental property based on gut feel or listing photos alone leads to expensive mistakes. Structured analysis forces you to verify income, stress-test expenses, and quantify returns before committing capital.",
-        "A consistent screening process lets you compare ten properties in an afternoon and focus deep diligence on the two or three that meet your criteria. Without a standard order of operations, it is easy to skip steps or cherry-pick favorable assumptions.",
-        "The goal is not a perfect prediction of future performance—it is eliminating bad deals early and entering good deals with eyes open about risks and return drivers.",
-      ],
-    },
-    {
-      id: "screening-order",
-      heading: "Suggested screening order",
-      paragraphs: [
-        "Step 1: Verify gross rent against market comps (rentometer, local listings, property manager quotes). Step 2: Apply vacancy and credit loss (typically 5–10%). Step 3: Estimate operating expenses (taxes, insurance, maintenance, management, utilities). Step 4: Calculate NOI.",
-        "Step 5: Divide NOI by purchase price for cap rate. Compare to your market minimum. Step 6: If cap rate passes, add financing—down payment, interest rate, loan term, closing costs. Step 7: Calculate monthly cash flow, cash-on-cash return, and DSCR.",
-        "This order matters because cap rate evaluates the asset independent of your financing. A property with a strong cap rate but negative cash flow at current rates tells a different story than a weak cap rate property with positive cash flow due to a large down payment.",
-      ],
-      linkedToolIds: ["cap-rate-calculator", "noi-calculator"],
-    },
-    {
-      id: "gross-rent-vacancy",
-      heading: "Gross rent and vacancy assumptions",
-      paragraphs: [
-        "Gross potential rent is the total if every unit were occupied at market rent for a full year. Never use the seller's in-place rent without verifying—it may be above or below market.",
-        "Vacancy and credit loss account for empty units, turnover gaps, and non-paying tenants. A 5% vacancy rate ($1,800 on $36,000 gross) is optimistic for many markets; 8–10% is safer for initial screening. Class C properties and seasonal markets may need higher allowances.",
-        "Other income includes laundry, parking, pet fees, storage, and utility bill-back. These can add 2–5% to effective gross income on multifamily properties. Verify which fees actually exist rather than assuming.",
-      ],
-    },
-    {
-      id: "operating-expenses",
-      heading: "Operating expense line items",
-      paragraphs: [
-        "Property taxes: use the actual assessed amount from county records, not the seller's figure. Reassessments after sale can increase taxes significantly in some jurisdictions.",
-        "Insurance: get a quote for landlord policy covering the specific property. Insurance costs have risen sharply in many markets—using outdated estimates understates expenses.",
-        "Maintenance and repairs: budget 5–10% of gross rent for routine maintenance, or $500–1,000 per unit per year as a rule of thumb. Older properties need more. Property management: 8–10% of collected rent if you hire a manager; include it even if you plan to self-manage initially.",
-        "Owner-paid utilities, HOA fees, lawn care, pest control, and licensing fees all reduce NOI. When in doubt, use the seller's actual trailing twelve-month expenses from their Schedule E tax return rather than estimates.",
-      ],
-      linkedToolIds: ["noi-calculator"],
-    },
-    {
-      id: "noi-calculation",
-      heading: "Calculating net operating income",
-      paragraphs: [
-        "NOI = Effective Gross Income − Operating Expenses. Effective gross income = Gross rent − Vacancy loss + Other income. NOI is always before debt service, income taxes, and capital expenditures.",
-        "NOI represents what the property earns from operations alone. It is the numerator in cap rate and the basis for DSCR. Consistent NOI calculation lets you compare properties on equal footing regardless of how each owner finances their purchase.",
-        "If seller NOI seems too high, check for excluded management fees, understated maintenance, or inflated rent assumptions. Normalize expenses to market rates before trusting the number.",
-      ],
-      linkedToolIds: ["noi-calculator", "cap-rate-calculator"],
-    },
-    {
-      id: "numeric-walkthrough",
-      heading: "Complete numeric walkthrough",
-      paragraphs: [
-        "Property: duplex listed at $350,000. Unit A rents $1,400/month, Unit B rents $1,200/month. Gross rent = $2,600 × 12 = $31,200. Vacancy (7%) = $2,184. Other income (laundry) = $300. Effective gross income = $31,200 − $2,184 + $300 = $29,316.",
-        "Expenses: taxes $3,800, insurance $1,600, maintenance $2,500, management (8%) $2,345, water/sewer $1,200. Total = $11,445. NOI = $29,316 − $11,445 = $17,871. Cap rate = $17,871 ÷ $350,000 = 5.11%.",
-        "Financing: 25% down ($87,500), closing $6,000, total cash in $93,500. Loan $262,500 at 6.75% for 30 years = $1,703/month ($20,436/year). Annual cash flow = $17,871 − $20,436 = −$2,565. Cash-on-cash = −$2,565 ÷ $93,500 = −2.74%. DSCR = $17,871 ÷ $20,436 = 0.87.",
-        "This deal fails cash flow and DSCR screening at these terms despite a reasonable cap rate. You might negotiate price, increase down payment, or pass. The numbers tell you where to focus—here, price or financing terms need improvement.",
-      ],
-      linkedToolIds: ["rental-deal-analyzer", "dscr-calculator", "cash-on-cash-calculator"],
-    },
-    {
-      id: "leverage-metrics",
-      heading: "Cash-on-cash return and DSCR explained",
-      paragraphs: [
-        "Cash-on-cash return = Annual Pre-Tax Cash Flow ÷ Total Cash Invested. It measures the yield on your actual out-of-pocket dollars. A 10% cash-on-cash means you earn $0.10 per year for every dollar invested, before tax benefits.",
-        "Debt service coverage ratio (DSCR) = NOI ÷ Annual Debt Service. Lenders typically require 1.20–1.25 minimum. Below 1.0 means the property cannot cover its mortgage from rental income—a red flag unless you plan to subsidize from other income.",
-        "These metrics interact: a larger down payment improves cash flow and DSCR but reduces cash-on-cash (more capital deployed). Finding the right balance depends on your goals—cash flow now versus equity build and appreciation over time.",
-      ],
-      linkedToolIds: ["dscr-calculator", "cash-on-cash-calculator"],
-    },
-    {
-      id: "full-analyzer",
-      heading: "When to use the full rental deal analyzer",
-      paragraphs: [
-        "The rental deal analyzer combines all inputs—purchase price, rent, expenses, loan terms, down payment—into one dashboard with a breakdown table. Use it when initial screening shows a viable deal and you want to model scenarios quickly.",
-        "Compare multiple financing options side by side: 20% vs 25% down, 30-year vs 15-year term, different interest rates. Sensitivity analysis reveals which variables matter most for your specific deal.",
-        "Share the analyzer output with partners, lenders, or mentors to align on assumptions before making an offer. Transparent numbers build confidence and catch errors early in the process.",
-      ],
-      linkedToolIds: ["rental-deal-analyzer"],
     },
   ],
 };
@@ -1036,10 +912,10 @@ export const rentalPropertyAnalysisStepByStepGuide: GuideDefinition = {
     "Analyzing a rental property step by step turns an overwhelming pile of numbers into a repeatable process. This guide walks through a complete underwriting example—from verifying rent and expenses through financing assumptions to final return metrics—so you can evaluate any deal with confidence and know exactly when to walk away.",
   primaryToolId: "rental-deal-analyzer",
   relatedToolIds: ["cap-rate-calculator", "noi-calculator", "dscr-calculator", "cash-on-cash-calculator"],
-  relatedGuideSlugs: ["rental-deal-analysis-basics", "understanding-cap-rate"],
+  relatedGuideSlugs: ["understanding-cap-rate"],
   categorySlug: "real-estate-calculators",
   subcategoryId: "investment-metrics",
-  lastReviewed: "2026-05-23",
+  lastReviewed: "2026-12-23",
   disclaimer: REAL_ESTATE_DISCLAIMER,
   faqs: [
     {
@@ -1069,6 +945,16 @@ export const rentalPropertyAnalysisStepByStepGuide: GuideDefinition = {
     },
   ],
   sections: [
+    {
+      id: "duplex-screen",
+      heading: "Quick check before the full walkthrough",
+      paragraphs: [
+        "For a $350,000 duplex, monthly rents of $1,400 and $1,200 add up to $31,200 a year. Subtract $2,184 for vacancy and add $300 in laundry receipts. That leaves $29,316 before expenses.",
+        "With $11,445 in annual operating expenses, net operating income is $17,871. Divide by $350,000 for a 5.11% cap rate. With annual loan payments of $20,436, the same property has a $2,565 cash shortfall. Keep loan payments separate from operating expenses so you only subtract them once.",
+        "The full example below uses a different property. Use the same sequence to compare the two buildings before changing financing assumptions.",
+      ],
+      linkedToolIds: ["rental-deal-analyzer", "noi-calculator"],
+    },
     {
       id: "overview",
       heading: "Overview of the underwriting process",

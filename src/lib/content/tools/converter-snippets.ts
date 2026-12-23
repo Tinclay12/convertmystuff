@@ -6,6 +6,26 @@ const tierA = (blocks: ToolContentEnrichment["contentBlocks"]): ToolContentEnric
 });
 
 export const converterSnippets: Record<string, ToolContentEnrichment> = {
+  "square-feet-to-square-meters": tierA([
+    {
+      id: "flooring-boxes",
+      title: "How many boxes cover a 300 ft² room?",
+      variant: "tip",
+      paragraphs: [
+        "A 20 ft by 15 ft room covers 27.870912 m². At 2.2 m² per box, divide by 2.2 and round up to 13 boxes. If your layout needs 10% extra for cuts, multiply the area by 1.10 first. You’ll need 14 boxes.",
+        "For multiple rooms, paste the square footage of each room into Convert a list. Round once after adding the rooms if you can use leftover material across them.",
+      ],
+    },
+    {
+      id: "price-per-meter",
+      title: "Convert a price per square foot",
+      variant: "info",
+      paragraphs: [
+        "One square meter covers about 10.764 square feet. A quote of $4 per square foot therefore costs about $43.06 per square meter. Check the total on 1,000 ft² (92.90304 m²) and both rates give about $4,000.",
+      ],
+      linkedToolIds: ["price-per-square-foot"],
+    },
+  ]),
   "square-feet-to-acres": tierA([
     {
       id: "lot-size",

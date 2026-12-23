@@ -2,7 +2,7 @@ import type { ToolContentEnrichment } from "@/lib/content/types";
 
 export const rentalDealAnalyzerContent: ToolContentEnrichment = {
   contentTier: "C",
-  guideSlug: "rental-deal-analysis-basics",
+  guideSlug: "rental-property-analysis-step-by-step",
   resourceSlugs: [
     "real-estate-calculators/what-is-noi",
     "real-estate-calculators/cash-on-cash-return-explained",

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   areaCsv,
+  areaTotal,
   calculateRoomArea,
   convertArea,
   convertAreaList,
@@ -8,6 +9,13 @@ import {
 } from "./area-workbench";
 
 describe("area workbench", () => {
+  it("totals unrounded rooms and never returns partial or infinite totals", () => {
+    expect(areaTotal(convertAreaList("12\n3", "sqm"))?.sqft).toBeCloseTo(161.458656, 5);
+    expect(areaTotal(convertAreaList("200\n100", "sqft"))?.sqm).toBeCloseTo(27.870912, 6);
+    expect(areaTotal(convertAreaList("1\nbad", "sqm"))).toBeNull();
+    expect(areaTotal(convertAreaList("", "sqm"))).toBeNull();
+    expect(areaTotal(convertAreaList("1e308\n1e308", "sqft"))).toBeNull();
+  });
   it("uses the exact international-foot area factor", () => {
     expect(convertArea("1000", "sqft")).toEqual({
       ok: true,
