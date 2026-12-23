@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllCategories, getPublishedTools, isCategoryVisible } from "@/lib/tools/access";
+import { getAllCategories, getPublishedTools, getToolsForSubcategory, isCategoryVisible } from "@/lib/tools/access";
 import { getSubcategoriesForCategory } from "@/lib/tools/subcategories";
 import { getAllGuides } from "@/lib/content/guides";
 import { getAllResources } from "@/lib/content/resources";
@@ -106,6 +106,8 @@ export const buildCategorySitemap = (categorySlug: string): MetadataRoute.Sitema
     });
 
     getSubcategoriesForCategory(categorySlug).forEach((subcategory) => {
+      const { liveTools, plannedTools } = getToolsForSubcategory(categorySlug, subcategory.id);
+      if (!liveTools.length && !plannedTools.length) return;
       entries.push({
         url: toAbsoluteUrl(`/${categorySlug}/${subcategory.id}/`),
         lastModified: now,
@@ -136,17 +138,11 @@ export const getSitemapCategorySlugs = (): string[] => {
 };
 
 export const buildRootSitemap = (): MetadataRoute.Sitemap => {
-  const now = new Date();
-  const entries = [...buildStaticEntries(), ...buildGuideEntries(), ...buildResourceEntries()];
-
-  getSitemapCategorySlugs().forEach((categorySlug) => {
-    entries.push({
-      url: toAbsoluteUrl(`/sitemaps/sitemap/${categorySlug}.xml`),
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    });
-  });
-
-  return entries;
+  // Next emits a urlset here, so every entry must be a page URL.
+  return [
+    ...buildStaticEntries(),
+    ...buildGuideEntries(),
+    ...buildResourceEntries(),
+    ...getSitemapCategorySlugs().flatMap(buildCategorySitemap),
+  ];
 };
