@@ -8,6 +8,12 @@ export type AreaResult =
   | { ok: true; sqm: number; sqft: number }
   | { ok: false; error: string };
 
+// Only format the computed field. Preserve entered values and full precision for calculations.
+export function areaFieldText(value: number): string {
+  const rounded = Number(value.toPrecision(15));
+  return String(Number.isFinite(rounded) ? rounded : value);
+}
+
 export function parseAreaNumber(raw: string): number | null {
   const text = raw.trim();
   // Accept English grouping (1,000.5), decimals and scientific notation, not ambiguous lists.

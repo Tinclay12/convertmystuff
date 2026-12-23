@@ -16,6 +16,7 @@ import { getToolById } from "@/lib/tools/access";
 import { buildToolShareUrl } from "@/lib/tools/tool-prefill";
 import {
   areaCsv,
+  areaFieldText,
   areaTotal,
   areaUnits,
   calculateRoomArea,
@@ -66,7 +67,7 @@ export function AreaConverterTool({
     mode === "room" ? !!(length.trim() && width.trim()) : !!raw.trim();
   const f = (value: number) => formatNumber(value, precision);
   const display = (unit: AreaUnit) =>
-    source === unit ? raw : result.ok ? String(result[unit]) : "";
+    source === unit ? raw : result.ok ? areaFieldText(result[unit]) : "";
   const batch = convertAreaList(batchText, from);
   const total = areaTotal(batch);
   const csv = areaCsv(batchText, from);

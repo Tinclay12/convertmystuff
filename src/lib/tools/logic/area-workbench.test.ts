@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   areaCsv,
+  areaFieldText,
   areaTotal,
   calculateRoomArea,
   convertArea,
@@ -9,6 +10,11 @@ import {
 } from "./area-workbench";
 
 describe("area workbench", () => {
+  it("hides binary rounding noise in computed fields without losing tiny areas", () => {
+    expect(areaFieldText(15.000000000000002)).toBe("15");
+    expect(areaFieldText(1e-18)).toBe("1e-18");
+    expect(areaFieldText(Number.MAX_VALUE)).toBe(String(Number.MAX_VALUE));
+  });
   it("totals unrounded rooms and never returns partial or infinite totals", () => {
     expect(areaTotal(convertAreaList("12\n3", "sqm"))?.sqft).toBeCloseTo(161.458656, 5);
     expect(areaTotal(convertAreaList("200\n100", "sqft"))?.sqm).toBeCloseTo(27.870912, 6);

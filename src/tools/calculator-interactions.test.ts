@@ -31,7 +31,7 @@ describe("calculator interactions", () => {
       fireEvent.change(reverse, { target: { value } });
       expect(reverse.value).toBe(value);
     }
-    expect((screen.getByLabelText("Square meters (m²)") as HTMLInputElement).value).toBe(String(1000.5 * 0.09290304));
+    expect((screen.getByLabelText("Square meters (m²)") as HTMLInputElement).value).toBe("92.94949152");
     fireEvent.click(screen.getByRole("button", { name: "Clear numbers" }));
     expect(reverse.value).toBe("");
   });
